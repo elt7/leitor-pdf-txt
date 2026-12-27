@@ -1,0 +1,109 @@
+name: Build Release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: |
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools"
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Run unit tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      - name: Prepare release signing
+        env:
+          LEITOR_KEYSTORE_BASE64: ${{ secrets.LEITOR_KEYSTORE_BASE64 }}
+          LEITOR_KEYSTORE_PASSWORD: ${{ secrets.LEITOR_KEYSTORE_PASSWORD }}
+          LEITOR_KEY_ALIAS: ${{ secrets.LEITOR_KEY_ALIAS }}
+          LEITOR_KEY_PASSWORD: ${{ secrets.LEITOR_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/signing"
+          KEYSTORE_PATH="$RUNNER_TEMP/signing/release.p12"
+          if [ -n "${LEITOR_KEYSTORE_BASE64:-}" ] && [ -n "${LEITOR_KEYSTORE_PASSWORD:-}" ] && [ -n "${LEITOR_KEY_ALIAS:-}" ] && [ -n "${LEITOR_KEY_PASSWORD:-}" ]; then
+            echo "$LEITOR_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_PATH"
+            STORE_PASS="$LEITOR_KEYSTORE_PASSWORD"
+            KEY_ALIAS="$LEITOR_KEY_ALIAS"
+            KEY_PASS="$LEITOR_KEY_PASSWORD"
+          else
+            STORE_PASS="$(openssl rand -hex 24)"
+            KEY_PASS="$STORE_PASS"
+            KEY_ALIAS="leitor"
+            keytool -genkeypair \
+              -keystore "$KEYSTORE_PATH" \
+              -storetype PKCS12 \
+              -alias "$KEY_ALIAS" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -storepass "$STORE_PASS" \
+              -keypass "$KEY_PASS" \
+              -dname "CN=Leitor PDF TXT Ephemeral, OU=CI, O=elt7, C=BR" \
+              >/dev/null
+          fi
+          umask 077
+          {
+            echo "storeFile=$KEYSTORE_PATH"
+            echo "storePassword=$STORE_PASS"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASS"
+          } > keystore.properties
+
+      - name: Assemble debug and release
+        run: ./gradlew assembleDebug assembleRelease --stacktrace
+
+      - name: Verify release APK signature
+        run: |
+          APK="$(find app/build/outputs/apk/release -name '*.apk' | head -n 1)"
+          test -n "$APK"
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose "$APK"
+          VERSION_NAME="$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | head -n1 | cut -d'"' -f2)"
+          cp "$APK" "leitor-pdf-txt-v${VERSION_NAME}.apk"
+          ls -lh "leitor-pdf-txt-v${VERSION_NAME}.apk" app/build/outputs/apk/debug/*.apk
+
+      - name: Upload APK artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: leitor-pdf-txt-apks
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            leitor-pdf-txt-v*.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: v1.0.0
+          files: leitor-pdf-txt-v1.0.0.apk
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
