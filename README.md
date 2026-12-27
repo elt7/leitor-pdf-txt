@@ -1,12 +1,20 @@
 # Leitor PDF & TXT
 
-Visualizador nativo, ultraleve e **100% offline** para arquivos **PDF** e **TXT** no Android.
+Visualizador nativo, ultraleve e **100% offline** para arquivos **PDF**, **TXT**, **XML**, **HTML**, **JSON** e outros arquivos de texto, código e configuração no Android.
 
-Versão: **1.0.0** (`versionCode` 1)
+Versão: **1.1.0** (`versionCode` 2)
 
 ## Como o aplicativo funciona
 
-O **Leitor PDF & TXT** não é um app de “abrir e procurar arquivos”. Ele entra na lista **Abrir com** do Android sempre que você toca em um `.pdf` ou `.txt` (também `.log` e `.md`) no gerenciador de arquivos, WhatsApp, Telegram, Downloads ou no navegador.
+O **Leitor PDF & TXT** não é um app de “abrir e procurar arquivos”. Ele entra na lista **Abrir com** do Android sempre que você toca em um documento suportado no gerenciador de arquivos, WhatsApp, Telegram, Downloads ou no navegador.
+
+Formatos abertos pelo visualizador rápido de texto:
+
+- texto: `.txt`, `.log`, `.md`, `.csv`
+- markup e dados: `.xml`, `.html`, `.htm`, `.json`
+- código: `.java`, `.kt`, `.kts`, `.gradle`, `.py`, `.js`, `.ts`, `.css`, `.sql`, `.c`, `.cpp`, `.h`, `.sh`
+- configuração: `.properties`, `.yaml`, `.yml`, `.toml`, `.ini`, `.cfg`, `.conf`
+- PDF: `.pdf`
 
 1. Abra o arquivo no app de origem.
 2. Escolha **Leitor PDF & TXT** na folha **Abrir com**.
@@ -22,11 +30,14 @@ Vários documentos podem ficar abertos ao mesmo tempo nos Recentes, cada um na s
 - **Imprimir** e **Compartilhar**.
 - PDFs com senha não são suportados pelo renderizador nativo do Android; o app mostra um aviso claro em português.
 
-### TXT
+### TXT, XML, HTML, JSON e código
 
 - Detecção de charset: UTF-8 (com ou sem BOM) e fallback para Windows-1252 / ISO-8859-1, para acentos do português (`ç`, `ã`, `é`, `ó`) em arquivos antigos.
 - Busca no texto, tamanho da fonte, quebra de linha, tema claro/escuro, copiar tudo e compartilhar.
 - Texto selecionável.
+- Arquivos de código e markup (`.xml`, `.html`, `.json`, `.java`, `.kt` e semelhantes) abrem em fonte monoespaçada. O menu permite ligar ou desligar essa fonte.
+
+O app aceita `text/*` e tipos como `application/xml`, `application/json` e `application/yaml`. Quando o gerenciador envia `application/octet-stream` (comum no Samsung My Files para `AndroidManifest.xml`, `.kt`, `.java`, `.json`, `.gradle` e outros), a extensão do arquivo ainda coloca o **Leitor PDF & TXT** em **Abrir com**.
 
 ## Por que não há ícone na gaveta
 
@@ -63,7 +74,7 @@ O build `release` usa R8 (`minifyEnabled` + `shrinkResources`) para manter o APK
 
 ## Assinatura opcional (GitHub Actions)
 
-O workflow `.github/workflows/build-release.yml` roda em pull request, push em `main` e `workflow_dispatch`. Ele testa, gera APKs e, no push em `main`, publica a release `v1.0.0` com `leitor-pdf-txt-v1.0.0.apk`.
+O workflow `.github/workflows/build-release.yml` roda em pull request, push em `main` e `workflow_dispatch`. Ele testa, gera APKs e, no push em `main`, publica a release `v1.1.0` com `leitor-pdf-txt-v1.1.0.apk`.
 
 Se estes secrets existirem no repositório, o CI assina o release com o seu keystore:
 
@@ -83,6 +94,19 @@ base64 -w 0 release.p12
 Se os secrets **não** estiverem definidos, o CI cria um keystore PKCS12 efêmero só para aquele job. O APK continua instalável, mas a assinatura muda a cada execução. Para atualizar o app por cima de uma instalação anterior, use sempre o mesmo keystore de produção.
 
 As senhas nunca são impressas nos logs.
+
+## Changelog
+
+### 1.1.0
+
+- Abre XML, HTML, JSON, Java, Kotlin e outros arquivos de texto, código e configuração via **Abrir com**.
+- Reconhece `text/*`, `application/xml`, `application/json`, `application/yaml`, `application/toml` e o fallback `application/octet-stream` por extensão.
+- Fonte monoespaçada padrão para código e markup, com opção no menu.
+- Continua sem permissões, 100% offline, ultraleve e sem ícone na gaveta.
+
+### 1.0.0
+
+- Visualizador nativo de PDF e TXT.
 
 ## Licença
 

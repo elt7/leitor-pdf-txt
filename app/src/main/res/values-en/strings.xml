@@ -3,7 +3,7 @@
     <string name="app_name">PDF &amp; TXT Reader</string>
     <string name="untitled_file">File</string>
     <string name="error_no_file">No file was provided to open.</string>
-    <string name="error_unsupported">This file type is not supported. Open a PDF or a text file.</string>
+    <string name="error_unsupported">This file type is not supported. Open a PDF, TXT, XML, HTML, JSON, or another text or code file.</string>
     <string name="error_cannot_open">Could not open this file.</string>
     <string name="error_pdf_password">This PDF is password-protected. Android\'s built-in renderer cannot open password-protected PDFs.</string>
     <string name="error_pdf_corrupt">This PDF looks corrupted or incomplete and could not be opened.</string>
@@ -23,6 +23,7 @@
     <string name="action_font_smaller">Decrease font size</string>
     <string name="action_font_larger">Increase font size</string>
     <string name="action_wrap">Word wrap</string>
+    <string name="action_monospace">Monospace font</string>
     <string name="action_theme">Light/dark theme</string>
     <string name="action_copy_all">Copy all</string>
     <string name="action_search_next">Next match</string>

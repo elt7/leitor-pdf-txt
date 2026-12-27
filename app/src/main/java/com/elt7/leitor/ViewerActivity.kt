@@ -5,6 +5,7 @@ import android.content.ClipboardManager
 import android.content.Intent
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
+import android.graphics.Typeface
 import android.net.Uri
 import android.os.Bundle
 import android.print.PrintAttributes
@@ -83,6 +84,7 @@ class ViewerActivity : AppCompatActivity() {
     private var txtRaw: String = ""
     private var txtFontSp = Prefs.DEFAULT_FONT_SP
     private var txtWrap = true
+    private var txtMonospace = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -132,6 +134,7 @@ class ViewerActivity : AppCompatActivity() {
             FileKind.TXT -> {
                 menuInflater.inflate(R.menu.menu_txt, menu)
                 menu.findItem(R.id.action_wrap)?.isChecked = txtWrap
+                menu.findItem(R.id.action_monospace)?.isChecked = txtMonospace
             }
             FileKind.UNSUPPORTED -> Unit
         }
@@ -169,6 +172,12 @@ class ViewerActivity : AppCompatActivity() {
                 item.isChecked = txtWrap
                 Prefs.setWrapEnabled(this, txtWrap)
                 applyWrap()
+                true
+            }
+            R.id.action_monospace -> {
+                txtMonospace = !txtMonospace
+                item.isChecked = txtMonospace
+                applyTypeface()
                 true
             }
             R.id.action_theme -> {
@@ -239,7 +248,10 @@ class ViewerActivity : AppCompatActivity() {
         fileUri = uri
         displayName = UriIo.displayName(contentResolver, uri, getString(R.string.untitled_file))
         mimeType = UriIo.mimeType(contentResolver, uri, intent.type)
-        fileKind = FileTypeDetector.detect(mimeType, displayName, uri.path ?: uri.toString())
+        val uriPath = uri.path ?: uri.toString()
+        fileKind = FileTypeDetector.detect(mimeType, displayName, uriPath)
+        txtMonospace = fileKind == FileKind.TXT &&
+            FileTypeDetector.prefersMonospace(mimeType, displayName, uriPath)
         toolbar.title = displayName
         title = displayName
         invalidateOptionsMenu()
@@ -359,6 +371,7 @@ class ViewerActivity : AppCompatActivity() {
         txtRaw = text
         txtContent.textSize = txtFontSp
         txtContent.setTextIsSelectable(true)
+        applyTypeface()
         applyWrap()
         txtContent.text = text
         txtContainer.visibility = View.VISIBLE
@@ -373,6 +386,10 @@ class ViewerActivity : AppCompatActivity() {
             ).show()
         }
         txtContent.textSize = txtFontSp
+    }
+
+    private fun applyTypeface() {
+        txtContent.typeface = if (txtMonospace) Typeface.MONOSPACE else Typeface.SANS_SERIF
     }
 
     private fun applyWrap() {
