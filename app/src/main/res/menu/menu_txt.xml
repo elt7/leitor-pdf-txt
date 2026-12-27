@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_search"
+        android:icon="@drawable/ic_search"
+        android:title="@string/action_search"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_font_smaller"
+        android:title="@string/action_font_smaller"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_font_larger"
+        android:title="@string/action_font_larger"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_wrap"
+        android:checkable="true"
+        android:checked="true"
+        android:icon="@drawable/ic_wrap"
+        android:title="@string/action_wrap"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_theme"
+        android:icon="@drawable/ic_theme"
+        android:title="@string/action_theme"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_copy_all"
+        android:icon="@drawable/ic_copy"
+        android:title="@string/action_copy_all"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_share"
+        android:icon="@drawable/ic_share"
+        android:title="@string/action_share"
+        app:showAsAction="ifRoom" />
+</menu>

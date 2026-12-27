@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Leitor PDF &amp; TXT</string>
+    <string name="untitled_file">Arquivo</string>
+    <string name="error_no_file">Nenhum arquivo foi enviado para abrir.</string>
+    <string name="error_unsupported">Este tipo de arquivo não é suportado. Abra um PDF ou um arquivo de texto.</string>
+    <string name="error_cannot_open">Não foi possível abrir este arquivo.</string>
+    <string name="error_pdf_password">Este PDF está protegido por senha. O visualizador nativo do Android não consegue abrir PDFs com senha.</string>
+    <string name="error_pdf_corrupt">Este PDF parece estar corrompido ou incompleto e não pôde ser aberto.</string>
+    <string name="error_txt_too_large">Este arquivo de texto é grande demais para abrir com segurança (%1$s). O limite é %2$s.</string>
+    <string name="warn_txt_truncated">Este arquivo de texto é grande (%1$s). A rolagem pode ficar mais lenta.</string>
+    <string name="page_indicator">%1$d / %2$d</string>
+    <string name="jump_to_page_title">Ir para a página</string>
+    <string name="jump_to_page_hint">Número da página</string>
+    <string name="jump_to_page_invalid">Digite um número de página entre 1 e %1$d.</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_night_mode">Modo noturno</string>
+    <string name="action_invert_colors">Inverter cores</string>
+    <string name="action_print">Imprimir</string>
+    <string name="action_share">Compartilhar</string>
+    <string name="action_search">Buscar no texto</string>
+    <string name="action_font_smaller">Diminuir fonte</string>
+    <string name="action_font_larger">Aumentar fonte</string>
+    <string name="action_wrap">Quebra de linha</string>
+    <string name="action_theme">Tema claro/escuro</string>
+    <string name="action_copy_all">Copiar tudo</string>
+    <string name="action_search_next">Próxima ocorrência</string>
+    <string name="action_search_prev">Ocorrência anterior</string>
+    <string name="action_search_close">Fechar busca</string>
+    <string name="search_hint">Buscar no texto</string>
+    <string name="search_count">%1$d/%2$d</string>
+    <string name="search_none">0/0</string>
+    <string name="copied_all">Texto copiado</string>
+    <string name="share_chooser">Compartilhar arquivo</string>
+    <string name="print_job_name">Documento PDF</string>
+    <string name="loading">Abrindo…</string>
+    <string name="pdf_page_content_description">Página %1$d</string>
+</resources>

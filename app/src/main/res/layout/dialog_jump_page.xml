@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EditText xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/jumpPageInput"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="20dp"
+    android:hint="@string/jump_to_page_hint"
+    android:imeOptions="actionDone"
+    android:importantForAutofill="no"
+    android:inputType="number"
+    android:maxLines="1" />
