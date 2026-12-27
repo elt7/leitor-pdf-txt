@@ -115,11 +115,12 @@ jobs:
 
       - name: Publish GitHub Release
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v1.0.0
-          name: v1.0.0
-          files: leitor-pdf-txt-v1.0.0.apk
-          generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION_NAME="$(grep -o 'versionName = "[^"]*"' app/build.gradle.kts | head -n1 | cut -d'"' -f2)"
+          test -n "$VERSION_NAME"
+          gh release create "v${VERSION_NAME}" "leitor-pdf-txt-v${VERSION_NAME}.apk" \
+            --title "v${VERSION_NAME}" \
+            --generate-notes

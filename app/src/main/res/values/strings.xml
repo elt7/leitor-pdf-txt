@@ -3,7 +3,7 @@
     <string name="app_name">Leitor PDF &amp; TXT</string>
     <string name="untitled_file">Arquivo</string>
     <string name="error_no_file">Nenhum arquivo foi enviado para abrir.</string>
-    <string name="error_unsupported">Este tipo de arquivo não é suportado. Abra um PDF ou um arquivo de texto.</string>
+    <string name="error_unsupported">Este tipo de arquivo não é suportado. Abra um PDF, TXT, XML, HTML, JSON ou outro arquivo de texto ou código.</string>
     <string name="error_cannot_open">Não foi possível abrir este arquivo.</string>
     <string name="error_pdf_password">Este PDF está protegido por senha. O visualizador nativo do Android não consegue abrir PDFs com senha.</string>
     <string name="error_pdf_corrupt">Este PDF parece estar corrompido ou incompleto e não pôde ser aberto.</string>
@@ -23,6 +23,7 @@
     <string name="action_font_smaller">Diminuir fonte</string>
     <string name="action_font_larger">Aumentar fonte</string>
     <string name="action_wrap">Quebra de linha</string>
+    <string name="action_monospace">Fonte monoespaçada</string>
     <string name="action_theme">Tema claro/escuro</string>
     <string name="action_copy_all">Copiar tudo</string>
     <string name="action_search_next">Próxima ocorrência</string>
