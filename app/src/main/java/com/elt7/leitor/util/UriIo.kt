@@ -6,8 +6,11 @@ import android.database.Cursor
 import android.net.Uri
 import android.os.ParcelFileDescriptor
 import android.provider.OpenableColumns
+import android.system.ErrnoException
+import android.system.Os
+import android.system.OsConstants
 import java.io.File
-import java.io.FileOutputStream
+import java.io.FileNotFoundException
 import java.io.InputStream
 
 object UriIo {
@@ -73,18 +76,28 @@ object UriIo {
      * and falls back to copying the stream into the app cache when the provider is not seekable.
      */
     fun openDescriptor(context: Context, uri: Uri): ParcelFileDescriptor {
-        val resolver = context.contentResolver
-        try {
-            resolver.openFileDescriptor(uri, "r")?.let { return it }
-        } catch (_: Exception) {
+        val directory = context.cacheDir
+        PdfCache.removeLegacy(directory)
+        val descriptor = try {
+            context.contentResolver.openFileDescriptor(uri, "r")
+        } catch (_: FileNotFoundException) {
+            null // Some providers expose only an asset slice through openInputStream.
         }
-        val cacheFile = File(context.cacheDir, "incoming-${uri.hashCode()}.bin")
-        resolver.openInputStream(uri).use { input ->
-            requireNotNull(input) { "openInputStream returned null" }
-            FileOutputStream(cacheFile).use { output -> input.copyTo(output) }
+        if (descriptor != null) {
+            try {
+                Os.lseek(descriptor.fileDescriptor, 0L, OsConstants.SEEK_SET)
+                return descriptor
+            } catch (_: ErrnoException) {
+                // A pipe may be single-use. Consume it directly instead of reopening the URI.
+                val input = ParcelFileDescriptor.AutoCloseInputStream(descriptor)
+                return PdfCache.open(directory, input, openReader = ::openCached)
+            }
         }
-        return ParcelFileDescriptor.open(cacheFile, ParcelFileDescriptor.MODE_READ_ONLY)
+        return PdfCache.open(directory, openStream(context, uri), openReader = ::openCached)
     }
+
+    private fun openCached(file: File): ParcelFileDescriptor =
+        ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
 
     fun openStream(context: Context, uri: Uri): InputStream {
         val stream = context.contentResolver.openInputStream(uri)
