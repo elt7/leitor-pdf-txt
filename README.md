@@ -25,6 +25,7 @@ Vários documentos podem ficar abertos ao mesmo tempo nos Recentes, cada um na s
 ### PDF
 
 - Renderização nativa com `android.graphics.pdf.PdfRenderer` (sem PDFium, MuPDF ou pdf.js).
+- PDFs com acesso aleatório abrem diretamente. Para fontes sequenciais, o leitor copia até 256 MiB em cache privado, reservando 64 MiB livres. A cópia fica sem nome durante a leitura e é liberada ao fechar o último descritor.
 - Rolagem contínua, pinça para zoom, toque duplo para ampliar e indicador `1 / N` (toque para ir a uma página).
 - **Modo noturno / Inverter cores** para leitura no escuro.
 - **Imprimir** e **Compartilhar**.
