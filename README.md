@@ -2,7 +2,7 @@
 
 Visualizador nativo, ultraleve e **100% offline** para arquivos **PDF**, **TXT**, **XML**, **HTML**, **JSON** e outros arquivos de texto, código e configuração no Android.
 
-Versão: **1.1.0** (`versionCode` 2)
+Versão: **1.1.2** (`versionCode` 4)
 
 ## Como o aplicativo funciona
 
@@ -73,11 +73,11 @@ Os APKs saem em:
 
 O build `release` usa R8 (`minifyEnabled` + `shrinkResources`) para manter o APK pequeno.
 
-## Assinatura opcional (GitHub Actions)
+## Publicação assinada (GitHub Actions)
 
-O workflow `.github/workflows/build-release.yml` roda em pull request, push em `main` e `workflow_dispatch`. Ele testa, gera APKs e, no push em `main`, publica a release `v1.1.0` com `leitor-pdf-txt-v1.1.0.apk`.
+O workflow `.github/workflows/build-release.yml` executa testes e gera APKs de teste em pull requests e pushes em `main`. Para publicar uma nova release, execute manualmente o workflow em `main` com `publish=true`. A publicação exige a chave de produção correspondente ao certificado verificado, confere pacote e versões e recusa tags ou releases existentes.
 
-Se estes secrets existirem no repositório, o CI assina o release com o seu keystore:
+Os quatro secrets são obrigatórios para assinar e publicar uma release oficial:
 
 | Secret | Conteúdo |
 | --- | --- |
@@ -86,17 +86,20 @@ Se estes secrets existirem no repositório, o CI assina o release com o seu keys
 | `LEITOR_KEY_ALIAS` | Alias da chave |
 | `LEITOR_KEY_PASSWORD` | Senha da chave |
 
-Gerar o Base64 (não cole a senha no log):
-
-```bash
-base64 -w 0 release.p12
-```
-
-Se os secrets **não** estiverem definidos, o CI cria um keystore PKCS12 efêmero só para aquele job. O APK continua instalável, mas a assinatura muda a cada execução. Para atualizar o app por cima de uma instalação anterior, use sempre o mesmo keystore de produção.
+Nos builds de teste, o CI cria um keystore PKCS12 efêmero sem acessar os secrets de produção. Não use APKs de teste para atualizar uma instalação anterior. A versão oficial deve utilizar o mesmo certificado do APK público de referência.
 
 As senhas nunca são impressas nos logs.
 
 ## Changelog
+
+### 1.1.2
+
+- Publicação manual protegida, com validação de identidade e assinatura do APK.
+- Preserva tags e releases existentes; nenhum novo recurso de interface.
+
+### 1.1.1
+
+- Valida acesso aleatório e limita o cache temporário de PDFs.
 
 ### 1.1.0
 
